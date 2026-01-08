@@ -40,9 +40,3 @@ Puis lancez l'application :
 
 ```bash
 ./projet
-
-```
-
-```
-
-```
