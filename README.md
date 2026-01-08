@@ -24,3 +24,12 @@ Ce projet consiste à modéliser en langage C une épicerie de nuit en libre-ser
 Le projet nécessite un environnement **Linux**. Pour un affichage correct des émojis, installez le pack de polices suivant :
 ```bash
 sudo apt-get install ttf-ancient-fonts
+### Compilation 
+Pour compiler le projet sous Linux, ouvrez un terminal dans votre dossier de projet et utilisez la commande suivante :
+```bash
+gcc main.c -o projet
+
+Puis : 
+```bash
+./projet 
+
