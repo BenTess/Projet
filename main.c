@@ -16,7 +16,7 @@
 #define CAISSE_MONNAIE_X 127
 #define CAISSE_MONNAIE_Y 31
 
-#define FINAL_MSG_X 62
+#define FINAL_MSG_X 55
 #define FINAL_MSG_Y 42
 
 // ==================== CONSTANTES POUR LES PRODUITS ====================
@@ -42,9 +42,9 @@ const float prix[NB_CATEGORIES][ARTICLES_PAR_CATEGORIE] = {
 
 // ==================== TABLEAUX DES EMOJIS ====================
 const char emojis[NB_CATEGORIES][ARTICLES_PAR_CATEGORIE][10] = {
-    {"🍓", "🍇", "🍏", "🍎", "🍐", "🍊", "🍌", "🍋", "🍉", "🍈", "🍒", "🍑", "🥥", "🍍", "🥝"},
+    {"🍓", "🍇", "🍏", "🍎", "🍐", "🍊", "🍋", "🍌", "🍉", "🍈", "🍒", "🍑", "🥥", "🍍", "🥝"},
     {"🍅", "🍆", "🥦", "🌽", "🥒", "🌶️", "🥕", "🥔", "🍠", "🥑", "🍀", "🥜", "🌱", "🌿", "🍄"},
-    {"🍗", "🍖", "🥩", "🥓", "🍔", "🍟", "🍱", "🦞", "🐚", "🦀", "🐠", "🐟", "🍤", "🐡", "🐋"}
+    {"🍗", "🍖", "🥩", "🥓", "🍘", "🥫", "🍱", "🦐", "🐚", "🦀", "🐠", "🐟", "🍤", "🐡", "🐋"}
 };
 
 // ==================== VARIABLES GLOBALES POUR LES PANIERS ====================
@@ -183,7 +183,7 @@ void ajouter_article(const char *code_article, int categorie_id, int article_id)
     // Vérifier la limite de 3 exemplaires maximum
     if (compter_article(code_article) >= 3) {
         deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-        printf("Erreur : %s est déjà présent 3 fois !", code_article);
+        printf("C'est une épicerie, pas un bunker de survie. 3 %s, c'est le maximum autorisé.\n", code_article);
         return;
     }
     
@@ -207,7 +207,7 @@ void ajouter_article(const char *code_article, int categorie_id, int article_id)
         
         // Afficher un message de confirmation
         deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-        printf("CHOIX ARTICLE : %s %s ajouté au panier %d", 
+        printf(" Votre nutritionniste va adorer... %s %s ajouté au panier %d.", 
                emojis[categorie_id][article_id], code_article, p + 1);
     }
 }
@@ -219,7 +219,7 @@ void supprimer_article(int numero_panier, const char *code_article) {
     // Vérifier que le numéro de panier est valide
     if (p < 0 || p >= NB_PANIERS) {
         deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-        printf("Erreur : Numéro de panier invalide !");
+        printf("Erreur : Ce panier n'existe que dans votre imagination. \n");
         return;
     }
     
@@ -239,14 +239,14 @@ void supprimer_article(int numero_panier, const char *code_article) {
             afficher_total_caisse();
             
             deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-            printf("ARTICLE %s SUPPRIME DU PANIER %d", code_article, numero_panier);
+            printf("Hop, %s retiré du panier %d. Votre banquier vous remercie.\n", code_article, numero_panier);
             break;
         }
     }
     
     if (!trouve) {
         deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-        printf("Erreur : Article %s non trouvé dans le panier %d", code_article, numero_panier);
+        printf("Et hop ! Je retire... du vide. %s n'était pas dans le panier %d.\n", code_article, numero_panier);
     }
 }
 
@@ -278,7 +278,7 @@ int main() {
         scanf("%s", code_saisi);
         
         // Effacer la zone de message
-        effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 70);
+        effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 80);
         
         // Si l'utilisateur tape "FIN", on arrête les courses
         if (strcmp(code_saisi, "FIN") == 0) {
@@ -320,9 +320,9 @@ int main() {
                 // Si les deux paniers sont pleins, passage en caisse automatique
                 if (nombre_articles[0] == CAPACITE_PANIER && 
                     nombre_articles[1] == CAPACITE_PANIER) {
-                    effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 70);
+                    effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 80);
                     deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-                    printf("PANIERS PLEINS ! PASSAGE EN CAISSE AUTOMATIQUE...");
+                    printf("Vous comptez revendre tout ça au marché noir ? C'est plein ! Allez, on encaisse.\n");
                     fflush(stdout);
                     break;
                 }
@@ -330,7 +330,7 @@ int main() {
             else {
                 // Code invalide
                 deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-                printf("Erreur : Code invalide !");
+                printf("Joli essai ! C'est faux, mais c'est joli. Code invalide.\n");
             }
         }
         
@@ -345,15 +345,15 @@ int main() {
         
         // Demander le montant jusqu'à ce qu'il soit suffisant
         do {
-            effacer_zone(CAISSE_PAYE_X, CAISSE_PAYE_Y, 10);
+            effacer_zone(CAISSE_PAYE_X, CAISSE_PAYE_Y, 8);
             deplacer_curseur(CAISSE_PAYE_X, CAISSE_PAYE_Y);
             scanf("%f", &montant_paye);
             
             // Tolérance de 0.01 pour les erreurs d'arrondi
             if (montant_paye < total - 0.01) {
-                effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 70);
+                effacer_zone(FINAL_MSG_X, FINAL_MSG_Y, 80);
                 deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-                printf("MONTANT INSUFFISANT ! Veuillez payer au moins %.2f €", total);
+                printf("Vous préférez payer %.2f € ou expliquer ça à l'agent de sécurité ?\n", total);
             }
         } while (montant_paye < total - 0.01);
         
@@ -369,7 +369,7 @@ int main() {
     
     // ==================== MESSAGE FINAL ====================
     deplacer_curseur(FINAL_MSG_X, FINAL_MSG_Y);
-    printf("VOS COURSES SONT PRETES - MERCI DE VOTRE VISITE !");
+    printf("Merci de votre visite ! N'hésitez pas à aller embêter nos concurrents la prochaine fois.\n");
     
     // Repositionner le curseur en bas de l'écran
     deplacer_curseur(1, 45);

@@ -1,4 +1,4 @@
-# Projet INF1031 : Épicerie de Nuit (NightShop) 🛒
+# Projet INF1031 : Épicerie de Nuit (BenShop) 🛒
 
 ## 📝 Présentation Générale
 Ce projet consiste à modéliser en langage C une épicerie de nuit en libre-service. L'objectif est de simuler une interface de caisse interactive tournant sous environnement GNU/Linux en utilisant uniquement le terminal.
