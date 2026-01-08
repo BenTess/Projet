@@ -1,3 +1,6 @@
+Voici le code brut du fichier `README.md` :
+
+```markdown
 # Projet INF1031 : Épicerie de Nuit (NightShop) 🛒
 
 ## 📝 Présentation Générale
@@ -10,26 +13,39 @@ Ce projet consiste à modéliser en langage C une épicerie de nuit en libre-ser
     * Deux paniers d'une capacité de 9 articles chacun.
     * Répartition aléatoire des articles entre les paniers.
     * Limite de 3 exemplaires maximum par article.
-* **Commandes disponibles** :
-    * `CODE` : Ajoute l'article (ex: F02).
-    * `SUP <numéro_panier> <code_article>` : Supprime la dernière occurrence d'un article.
-    * `FIN` : Arrête les courses et passe en caisse.
 * **Système de Caisse** : 
     * Calcul automatique du total à chaque ajout.
     * Validation du montant payé (doit être suffisant).
     * Calcul et affichage de la monnaie à rendre.
 
+## 🎮 Commandes disponibles
+* `CODE` : Ajoute l'article (ex: `F02`).
+* `SUP <numéro_panier> <code_article>` : Supprime la dernière occurrence d'un article.
+* `FIN` : Arrête les courses et passe en caisse.
+
 ## 🛠️ Installation et Prérequis
-### Prérequis
 Le projet nécessite un environnement **Linux**. Pour un affichage correct des émojis, installez le pack de polices suivant :
 ```bash
 sudo apt-get install ttf-ancient-fonts
-### Compilation 
+
+```
+
+## 🔨 Compilation
+
 Pour compiler le projet sous Linux, ouvrez un terminal dans votre dossier de projet et utilisez la commande suivante :
+
 ```bash
 gcc main.c -o projet
 
-Puis : 
-```bash
-./projet 
+```
 
+Puis lancez l'application :
+
+```bash
+./projet
+
+```
+
+```
+
+```
