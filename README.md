@@ -1,6 +1,3 @@
-Voici le code brut du fichier `README.md` :
-
-```markdown
 # Projet INF1031 : Épicerie de Nuit (NightShop) 🛒
 
 ## 📝 Présentation Générale
