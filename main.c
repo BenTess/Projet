@@ -6,13 +6,13 @@
 // ==================== CONSTANTES D'AFFICHAGE ====================
 #define POS_SAISIE_X 37
 #define POS_SAISIE_Y 32
-#define POS_LOG_X 5
-#define POS_LOG_Y 35
 
 #define CAISSE_TOTAL_X 133
 #define CAISSE_TOTAL_Y 29
+
 #define CAISSE_PAYE_X 141
 #define CAISSE_PAYE_Y 30
+
 #define CAISSE_MONNAIE_X 127
 #define CAISSE_MONNAIE_Y 31
 
